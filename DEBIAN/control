@@ -1,8 +1,9 @@
 Package: pipewire-custom-config
-Version: 3.0.1
+Version: 3.0.2
 Section: admin
 Priority: optional
 Architecture: all
-Depends: 
-Maintainer: Juan Ramon Castan
+Depends: pipewire, pipewire-alsa, pipewire-audio, wireplumber
+Recommends: libspa-0.2-jack, pipewire-system-services, pipewire-jack, wireplumber-system-services
+Maintainer: juanramoncastan@yahoo.es
 Description: Custom configuration of pipewire and wireplumber for USB cards

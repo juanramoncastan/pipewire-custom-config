@@ -15,7 +15,7 @@
 # ----------------------------------------------------------------------
 
 # ###########      pipewire-custom-config Makefile     ###########################
-# Version: 3.0.1
+# Version: 3.0.2
 # BUILD = "../package-name_version_architecture" given from "debianizador" app
 
 BUILD = 

@@ -22,9 +22,10 @@ function linkPorts(source_node, source_port, sink_node, sink_port)
         ["link.output.port"] = source_port,
         ["object.linger"] = true,
     }
-    Core.timeout_add(100, function()
+    Core.timeout_add(150, function()
         local link = Link("link-factory", link_args)
         link:activate(Features.ALL)
+        return false
     end)
 end
 
@@ -73,6 +74,18 @@ om_devices:connect("object-added", function (om, node)
             -- Phones 1
             sink_port.left = 9
             sink_port.right = 10
+            setlinksForDevice(node, sink_port.left, sink_port.right)
+        end 
+        
+        -- Focusrite Scarlett 16i16 4th gen
+        if node_nick == "Scarlett_16i16" then
+            -- Main
+            sink_port.left = 1
+            sink_port.right = 2
+            setlinksForDevice(node, sink_port.left, sink_port.right)
+            -- Phones 1
+            sink_port.left = 5
+            sink_port.right = 6
             setlinksForDevice(node, sink_port.left, sink_port.right)
         end 
         
