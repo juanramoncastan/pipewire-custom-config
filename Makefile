@@ -19,6 +19,7 @@
 # BUILD = "../package-name_version_architecture" given from "debianizador" app
 
 BUILD = 
+SOURCE = .
 PREFIX_PATH = /usr/local
 SHARE_PATH = /share
 BIN_PATH = /usr/bin
@@ -37,7 +38,7 @@ pw_config:
 	@ echo "install: pw_config "
 	@ echo $(BUILD)$(CONFIG_PATH)$(PW_PATH)
 	@ mkdir -p $(BUILD)$(CONFIG_PATH)$(PW_PATH)
-	@ cp -R .$(PW_PATH)/*   $(BUILD)$(CONFIG_PATH)$(PW_PATH)
+	@ cp -R ${SOURCE}$(PW_PATH)/*   $(BUILD)$(CONFIG_PATH)$(PW_PATH)
 	@ echo
 
 
@@ -47,8 +48,8 @@ wp_config:
 	@ echo -e $(BUILD)$(PREFIX_PATH)$(SHARE_PATH)$(WPSCRIPTS_PATH)
 	@ mkdir -p $(BUILD)$(PREFIX_PATH)$(SHARE_PATH)$(WPCONF_PATH)
 	@ mkdir -p $(BUILD)$(PREFIX_PATH)$(SHARE_PATH)$(WPSCRIPTS_PATH)
-	@ cp -R .$(WPCONF_PATH)/*  $(BUILD)$(PREFIX_PATH)$(SHARE_PATH)$(WPCONF_PATH)
-	@ cp -R .$(WPSCRIPTS_PATH)/*     $(BUILD)$(PREFIX_PATH)$(SHARE_PATH)$(WPSCRIPTS_PATH)
+	@ cp -R ${SOURCE}$(WPCONF_PATH)/*  $(BUILD)$(PREFIX_PATH)$(SHARE_PATH)$(WPCONF_PATH)
+	@ cp -R ${SOURCE}$(WPSCRIPTS_PATH)/*     $(BUILD)$(PREFIX_PATH)$(SHARE_PATH)$(WPSCRIPTS_PATH)
 	@ echo
 
 
@@ -56,7 +57,7 @@ systemd_services:
 	@ echo "install: systemd_services "
 	@ echo $(BUILD)$(CONFIG_PATH)$(SYSTEMD_PATH)
 	@ mkdir -p $(BUILD)$(CONFIG_PATH)$(SYSTEMD_PATH)
-	@ cp -R .$(SYSTEMD_PATH)/* $(BUILD)$(CONFIG_PATH)$(SYSTEMD_PATH)
+	@ cp -R ${SOURCE}$(SYSTEMD_PATH)/* $(BUILD)$(CONFIG_PATH)$(SYSTEMD_PATH)
 	@ echo
 
 
@@ -64,13 +65,11 @@ binary:
 	@ echo "install: binary "
 	@ echo $(BUILD)$(BIN_PATH)/
 	@ mkdir -p $(BUILD)$(BIN_PATH)
-	@ cp -R ./bin/* $(BUILD)$(BIN_PATH)/
+	@ cp -R ${SOURCE}/bin/* $(BUILD)$(BIN_PATH)/
 	@ echo
 
 	
 install: test pw_config wp_config systemd_services binary 
-
-
 
 uninstall: test
 	@ echo "uninstall: pipewire custom  config"
